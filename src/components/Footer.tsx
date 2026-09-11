@@ -84,7 +84,7 @@ export default function Footer() {
               </div>
               <div className="flex items-center space-x-2.5">
                 <Phone className="w-4 h-4 text-emerald-bright shrink-0" />
-                <span className="font-mono text-[11px] sm:text-xs">+256 (0) 760304879 / +256 (0) 786916848</span>
+                <span className="font-mono text-[11px] sm:text-xs break-words">+256 (0) 760304879 / +256 (0) 786916848</span>
               </div>
               <div className="flex items-center space-x-2.5">
                 <Mail className="w-4 h-4 text-emerald-bright shrink-0" />

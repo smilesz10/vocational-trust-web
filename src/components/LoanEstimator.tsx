@@ -58,20 +58,20 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
         </div>
 
         {/* Calculator Main Box */}
-        <div className="max-w-4xl mx-auto bg-surface-bg rounded-3xl border border-surface-border p-6 sm:p-10 shadow-card">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div className="max-w-4xl mx-auto bg-surface-bg rounded-3xl border border-surface-border p-4 sm:p-8 md:p-10 shadow-card">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             
             {/* Left Column: Interactive Inputs (Slider & Duration Selector) */}
-            <div className="lg:col-span-7 space-y-8">
+            <div className="lg:col-span-7 space-y-6 sm:space-y-8">
               
               {/* 1. Principal Slider */}
-              <div className="space-y-4">
-                <div className="flex items-center justify-between">
+              <div className="space-y-3 sm:space-y-4">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
                   <label htmlFor="principal-slider" className="text-sm font-bold text-navy-950 flex items-center space-x-1.5">
                     <span>Requested Loan Amount</span>
                     <span className="text-xs font-normal text-charcoal-muted">(Principal)</span>
                   </label>
-                  <span className="text-2xl font-black text-emerald-brand font-mono">
+                  <span className="text-xl sm:text-2xl font-black text-emerald-brand font-mono">
                     {formatUGX(principal)}
                   </span>
                 </div>
@@ -90,22 +90,22 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
                   />
                   
                   {/* Ticks & Range Labels */}
-                  <div className="flex justify-between text-xs font-semibold text-charcoal-muted mt-2">
+                  <div className="flex justify-between text-[11px] sm:text-xs font-semibold text-charcoal-muted mt-2">
                     <span>5,000 UGX</span>
-                    <span>500,000 UGX</span>
+                    <span className="hidden sm:inline">500,000 UGX</span>
                     <span>1,000,000 UGX</span>
                   </div>
                 </div>
 
                 {/* Preset Quick Select Buttons */}
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <span className="text-xs font-bold text-navy-950 self-center mr-1">Quick Select:</span>
+                <div className="flex flex-wrap gap-1.5 sm:gap-2 pt-1">
+                  <span className="text-xs font-bold text-navy-950 self-center mr-1 w-full sm:w-auto mb-1 sm:mb-0">Quick Select:</span>
                   {[5000, 50000, 200000, 500000, 1000000].map((amt) => (
                     <button
                       key={amt}
                       type="button"
                       onClick={() => setPrincipal(amt)}
-                      className={`px-3 py-1 text-xs font-semibold rounded-lg border transition-all ${
+                      className={`px-2.5 py-1 text-[11px] sm:text-xs font-semibold rounded-lg border transition-all ${
                         principal === amt
                           ? 'bg-navy-950 text-emerald-bright border-navy-950 shadow-sm'
                           : 'bg-white text-navy-950 border-surface-border hover:bg-surface-subtle'
@@ -128,13 +128,13 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
                       key={w}
                       type="button"
                       onClick={() => setDurationWeeks(w)}
-                      className={`py-3 px-2 rounded-xl font-bold text-sm border flex flex-col items-center justify-center transition-all cursor-pointer ${
+                      className={`py-2.5 px-2 rounded-xl font-bold text-xs sm:text-sm border flex flex-col items-center justify-center transition-all cursor-pointer ${
                         durationWeeks === w
                           ? 'bg-navy-950 text-white border-navy-950 shadow-navy ring-2 ring-emerald-brand'
                           : 'bg-white text-navy-950 border-surface-border hover:border-emerald-brand hover:bg-emerald-light/20'
                       }`}
                     >
-                      <span className="text-sm">{w} {w === 1 ? 'Wk' : 'Wks'}</span>
+                      <span>{w} {w === 1 ? 'Wk' : 'Wks'}</span>
                     </button>
                   ))}
                 </div>
@@ -152,14 +152,14 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
 
             {/* Right Column: Calculation Breakdown Card */}
             <div className="lg:col-span-5">
-              <div className="navy-gradient text-white rounded-2xl p-6 sm:p-8 space-y-6 shadow-navy relative overflow-hidden">
+              <div className="navy-gradient text-white rounded-2xl p-5 sm:p-8 space-y-5 sm:space-y-6 shadow-navy relative overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-mint/10 rounded-full blur-2xl pointer-events-none" />
 
                 <div className="border-b border-white/10 pb-4">
-                  <span className="text-xs font-semibold text-emerald-bright uppercase tracking-wider block mb-1">
+                  <span className="text-[10px] sm:text-xs font-semibold text-emerald-bright uppercase tracking-wider block mb-1">
                     Repayment Summary
                   </span>
-                  <div className="text-3xl font-black text-white font-mono tracking-tight">
+                  <div className="text-2xl sm:text-3xl font-black text-white font-mono tracking-tight">
                     {formatUGX(totalRepayment)}
                   </div>
                   <p className="text-xs text-slate-300 mt-1">
@@ -169,21 +169,21 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
 
                 {/* Calculation Details List */}
                 <div className="space-y-3 text-xs">
-                  <div className="flex justify-between items-center text-slate-200">
+                  <div className="flex justify-between items-center text-slate-200 gap-2">
                     <span>Principal Amount</span>
-                    <span className="font-mono font-bold text-white">{formatUGX(principal)}</span>
+                    <span className="font-mono font-bold text-white shrink-0">{formatUGX(principal)}</span>
                   </div>
 
-                  <div className="flex justify-between items-center text-slate-200">
+                  <div className="flex justify-between items-center text-slate-200 gap-2">
                     <span>Weekly Interest (10%/wk × {durationWeeks} wk)</span>
-                    <span className="font-mono font-bold text-emerald-bright">+ {formatUGX(totalInterest)}</span>
+                    <span className="font-mono font-bold text-emerald-bright shrink-0">+ {formatUGX(totalInterest)}</span>
                   </div>
 
                   <div className="border-t border-white/10 my-2 pt-2" />
 
-                  <div className="flex justify-between items-center text-slate-200">
+                  <div className="flex justify-between items-center text-slate-200 gap-2">
                     <span>Weekly Installment</span>
-                    <span className="font-mono font-bold text-emerald-bright">{formatUGX(weeklyRepayment)} / wk</span>
+                    <span className="font-mono font-bold text-emerald-bright shrink-0">{formatUGX(weeklyRepayment)} / wk</span>
                   </div>
                 </div>
 

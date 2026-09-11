@@ -83,81 +83,81 @@ export default function ApplicationForm({ selectedPrincipal, selectedDuration }:
   }
 
   return (
-    <section className="py-12 px-4 max-w-3xl mx-auto" id="apply">
-      <div className="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-gray-100">
-        <h2 className="text-2xl font-bold text-[#001B3D] mb-2">Complete Loan Application</h2>
-        <p className="text-sm text-gray-600 mb-6">
-          Selected Loan: <span className="font-semibold text-emerald-600">UGX {selectedPrincipal.toLocaleString()}</span> for {selectedDuration} Week(s) &bull; <span className="text-emerald-700 font-medium">Apply online to schedule your meeting with the loaner</span>
+    <section className="py-10 sm:py-14 px-3 sm:px-6 max-w-3xl mx-auto" id="application-form">
+      <div className="bg-white p-4 sm:p-8 rounded-3xl shadow-card border border-surface-border">
+        <h2 className="text-xl sm:text-2xl font-extrabold text-navy-950 mb-1">Complete Loan Application</h2>
+        <p className="text-xs sm:text-sm text-charcoal-muted mb-6">
+          Selected Loan: <span className="font-bold text-emerald-brand">UGX {selectedPrincipal.toLocaleString()}</span> for {selectedDuration} Week(s) &bull; <span className="text-emerald-brand font-medium">Apply online to schedule your meeting</span>
         </p>
 
         {errorMsg && (
-          <div className="mb-4 p-3 bg-red-50 text-red-700 text-sm rounded-lg border border-red-200">
+          <div className="mb-4 p-3 bg-red-50 text-red-700 text-xs sm:text-sm rounded-xl border border-red-200">
             {errorMsg}
           </div>
         )}
 
-        <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Full Name</label>
+            <label className="block text-xs font-bold text-navy-950 mb-1">Full Name</label>
             <input
               name="fullName"
               type="text"
               placeholder="e.g. John Doe"
               required
-              className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-[#001B3D] outline-none text-sm"
+              className="w-full border border-surface-border p-3 rounded-xl focus:ring-2 focus:ring-emerald-brand outline-none text-xs sm:text-sm text-navy-950 bg-surface-bg"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Student ID / Registration No.</label>
+            <label className="block text-xs font-bold text-navy-950 mb-1">Student ID / Registration No.</label>
             <input
               name="studentId"
               type="text"
               placeholder="e.g. VT/2026/012"
               required
-              className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-[#001B3D] outline-none text-sm"
+              className="w-full border border-surface-border p-3 rounded-xl focus:ring-2 focus:ring-emerald-brand outline-none text-xs sm:text-sm text-navy-950 bg-surface-bg"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Course / Department</label>
+            <label className="block text-xs font-bold text-navy-950 mb-1">Course / Department</label>
             <input
               name="courseName"
               type="text"
               placeholder="e.g. Automotive Engineering"
               required
-              className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-[#001B3D] outline-none text-sm"
+              className="w-full border border-surface-border p-3 rounded-xl focus:ring-2 focus:ring-emerald-brand outline-none text-xs sm:text-sm text-navy-950 bg-surface-bg"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Mobile Money Phone Number</label>
+            <label className="block text-xs font-bold text-navy-950 mb-1">Mobile Money Phone Number</label>
             <input
               name="phone"
               type="tel"
               placeholder="0770000000"
               required
-              className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-[#001B3D] outline-none text-sm"
+              className="w-full border border-surface-border p-3 rounded-xl focus:ring-2 focus:ring-emerald-brand outline-none text-xs sm:text-sm text-navy-950 bg-surface-bg font-mono"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Guarantor Name & Phone</label>
+            <label className="block text-xs font-bold text-navy-950 mb-1">Guarantor Name & Phone</label>
             <input
               name="guarantor"
               type="text"
               placeholder="e.g. Jane Doe (0780000000)"
               required
-              className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-[#001B3D] outline-none text-sm"
+              className="w-full border border-surface-border p-3 rounded-xl focus:ring-2 focus:ring-emerald-brand outline-none text-xs sm:text-sm text-navy-950 bg-surface-bg"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-gray-700 mb-1">Loan Purpose</label>
+            <label className="block text-xs font-bold text-navy-950 mb-1">Loan Purpose</label>
             <select
               name="loanPurpose"
               required
-              className="w-full border border-gray-300 p-3 rounded-lg focus:ring-2 focus:ring-[#001B3D] outline-none text-sm bg-white"
+              className="w-full border border-surface-border p-3 rounded-xl focus:ring-2 focus:ring-emerald-brand outline-none text-xs sm:text-sm text-navy-950 bg-surface-bg"
             >
               <option value="">Select Purpose</option>
               <option value="Tuition Fees">Tuition / Exam Fees</option>
@@ -169,7 +169,7 @@ export default function ApplicationForm({ selectedPrincipal, selectedDuration }:
           <button
             type="submit"
             disabled={loading}
-            className="md:col-span-2 mt-2 bg-[#001B3D] text-white py-3 px-6 rounded-lg font-bold hover:bg-[#00285c] transition-all disabled:opacity-50"
+            className="sm:col-span-2 mt-2 bg-navy-950 hover:bg-navy-900 text-white py-3.5 px-6 rounded-xl font-bold text-sm shadow-navy transition-all disabled:opacity-50 active:scale-95 cursor-pointer"
           >
             {loading ? 'Submitting Application...' : 'Submit Loan Application'}
           </button>

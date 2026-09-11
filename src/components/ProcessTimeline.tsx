@@ -45,22 +45,22 @@ export default function ProcessTimeline() {
         </div>
 
         {/* 3-Step Cards Layout */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 relative">
 
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
               <div
                 key={step.number}
-                className="bg-white rounded-3xl p-8 border border-surface-border shadow-card relative flex flex-col justify-between hover:shadow-card-hover hover:border-emerald-brand/40 transition-all group"
+                className="bg-white rounded-3xl p-5 sm:p-8 border border-surface-border shadow-card relative flex flex-col justify-between hover:shadow-card-hover hover:border-emerald-brand/40 transition-all group"
               >
                 <div>
                   {/* Step Header Badge & Number */}
-                  <div className="flex items-center justify-between mb-6">
-                    <div className="w-14 h-14 rounded-2xl bg-navy-950 text-white flex items-center justify-center group-hover:scale-110 group-hover:bg-emerald-brand transition-all shadow-navy">
-                      <Icon className="w-7 h-7 text-emerald-bright group-hover:text-white" />
+                  <div className="flex items-center justify-between mb-5 sm:mb-6">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-navy-950 text-white flex items-center justify-center group-hover:scale-110 group-hover:bg-emerald-brand transition-all shadow-navy">
+                      <Icon className="w-6 h-6 sm:w-7 sm:h-7 text-emerald-bright group-hover:text-white" />
                     </div>
-                    <span className="text-4xl font-black font-mono text-surface-border group-hover:text-emerald-brand/30 transition-colors">
+                    <span className="text-3xl sm:text-4xl font-black font-mono text-surface-border group-hover:text-emerald-brand/30 transition-colors">
                       {step.number}
                     </span>
                   </div>
@@ -69,19 +69,28 @@ export default function ProcessTimeline() {
                   <div className="inline-block px-2.5 py-1 rounded-md bg-surface-subtle text-navy-950 text-xs font-bold mb-3">
                     {step.badge}
                   </div>
-                  <h3 className="text-xl font-bold text-navy-950 mb-3">
-                    {step.title}
+                  <h3 className="text-lg sm:text-xl font-bold text-navy-950 mb-2 leading-snug">
+                    {idx === 1 ? (
+                      <>
+                        Meet with the Loaner
+                        <span className="block text-xs font-semibold text-emerald-brand font-mono mt-1">
+                          0760304879 / 0786916848
+                        </span>
+                      </>
+                    ) : (
+                      step.title
+                    )}
                   </h3>
-                  <p className="text-sm text-charcoal-muted leading-relaxed font-medium">
+                  <p className="text-xs sm:text-sm text-charcoal-muted leading-relaxed font-medium">
                     {step.description}
                   </p>
                 </div>
 
                 {/* Status Badge (Step 3 specific) */}
                 {idx === 2 && (
-                  <div className="mt-6 pt-4 border-t border-surface-border flex items-center justify-between">
+                  <div className="mt-5 sm:mt-6 pt-4 border-t border-surface-border flex items-center justify-between gap-2">
                     <span className="text-xs font-bold text-navy-950">Loan Release:</span>
-                    <span className="px-2.5 py-1 rounded bg-emerald-light text-emerald-brand text-xs font-bold tracking-wide">
+                    <span className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded bg-emerald-light text-emerald-brand text-[11px] sm:text-xs font-bold tracking-wide">
                       Given After Meeting
                     </span>
                   </div>
