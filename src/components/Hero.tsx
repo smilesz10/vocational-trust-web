@@ -41,7 +41,7 @@ export default function Hero() {
 
             {/* Concise Value Proposition */}
             <p className="text-base sm:text-lg text-charcoal-muted leading-relaxed max-w-2xl font-medium">
-              Get fast emergency support from <strong className="text-navy-950 font-semibold">50,000 to 1,000,000 UGX</strong> for tuition fees, workshop tools, and living upkeep. Disbursed directly to your <strong className="text-navy-950 font-semibold">MTN Mobile Money</strong> or <strong className="text-navy-950 font-semibold">Airtel Money</strong> within 24 hours.
+              Get fast emergency support from <strong className="text-navy-950 font-semibold">5,000 to 1,000,000 UGX</strong> for tuition fees, workshop tools, and living upkeep. Submit your application online, then meet with our loan officer to finalize and receive your loan.
             </p>
 
             {/* CTA Buttons */}
@@ -162,17 +162,17 @@ export default function Hero() {
                     <div className="flex items-center justify-between text-xs font-bold text-navy-950">
                       <span className="flex items-center space-x-1">
                         <Users className="w-4 h-4 text-emerald-brand" />
-                        <span>Disbursement Speed</span>
+                        <span>Loan Approval</span>
                       </span>
-                      <span className="text-emerald-brand font-mono font-bold">&lt; 24 Hours</span>
+                      <span className="text-emerald-brand font-mono font-bold">Online Form + In-Person Meeting</span>
                     </div>
                     <div className="flex items-center justify-between text-xs font-bold text-navy-950">
-                      <span>Administrative Fee</span>
-                      <span className="text-emerald-brand font-bold">Flat 5% (No Hidden Costs)</span>
+                      <span>Interest Rate</span>
+                      <span className="text-emerald-brand font-bold">10% Monthly Interest</span>
                     </div>
                     <div className="flex items-center justify-between text-xs font-bold text-navy-950">
-                      <span>Supported Networks</span>
-                      <span className="text-navy-950 font-bold">MTN Mobile Money / Airtel</span>
+                      <span>Loan Disbursement</span>
+                      <span className="text-navy-950 font-bold">Given After Meeting Loaner</span>
                     </div>
                   </div>
 

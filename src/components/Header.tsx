@@ -18,7 +18,7 @@ export default function Header() {
     <header className="sticky top-0 z-50 glass-panel border-b border-surface-border transition-all">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
         {/* Brand Logo */}
-        <div 
+        <div
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           className="flex items-center space-x-3 cursor-pointer group"
         >
@@ -27,11 +27,11 @@ export default function Header() {
           </div>
           <div>
             <div className="flex items-center space-x-1.5">
-              <span className="font-extrabold text-xl tracking-tight text-navy-950">VOCATIONAL</span>
-              <span className="font-extrabold text-xl tracking-tight text-emerald-brand">TRUST</span>
+              <span className="font-extrabold text-xl tracking-tight text-navy-950">OSUOMEN </span>
+              <span className="font-extrabold text-xl tracking-tight text-emerald-brand">SENTE LOAN</span>
             </div>
             <p className="text-[11px] font-semibold text-charcoal-muted uppercase tracking-wider -mt-1">
-              Micro-Loan Institute Service
+              Micro-Loans for Vocational Students
             </p>
           </div>
         </div>
@@ -68,7 +68,7 @@ export default function Header() {
         <div className="hidden md:flex items-center space-x-4">
           <div className="flex items-center space-x-1.5 text-xs font-semibold px-3 py-1.5 bg-emerald-light text-emerald-brand rounded-full border border-emerald-border">
             <ShieldCheck className="w-4 h-4 text-emerald-brand" />
-            <span>5% Low Fixed Fee</span>
+            <span>10% Monthly Interest</span>
           </div>
           <button
             onClick={() => scrollToSection('application-form')}

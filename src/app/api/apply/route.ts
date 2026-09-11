@@ -38,9 +38,9 @@ export async function POST(req: NextRequest) {
     }
 
     const principal = Number(principalAmount);
-    if (isNaN(principal) || principal < 50000 || principal > 1000000) {
+    if (isNaN(principal) || principal < 5000 || principal > 1000000) {
       return NextResponse.json(
-        { error: 'Loan amount must be between 50,000 UGX and 1,000,000 UGX' },
+        { error: 'Loan amount must be between 5,000 UGX and 1,000,000 UGX' },
         { status: 400 }
       );
     }
@@ -50,9 +50,9 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Duration must be 1, 2, or 3 months' }, { status: 400 });
     }
 
-    // 2. Calculations
-    const adminFee = Math.round(principal * 0.05); // Flat 5% fee
-    const totalRepayment = principal + adminFee;
+    // 2. Calculations: 10% interest accumulated monthly
+    const totalInterest = Math.round(principal * 0.10 * duration);
+    const totalRepayment = principal + totalInterest;
 
     // 3. Generate unique application ID
     const randomSuffix = Math.floor(1000 + Math.random() * 9000);
@@ -70,7 +70,7 @@ export async function POST(req: NextRequest) {
       loanPurpose: loanPurpose.trim(),
       requestedPrincipal: principal,
       durationMonths: duration,
-      adminFee,
+      adminFee: totalInterest,
       totalRepayment,
     };
 
@@ -88,7 +88,7 @@ export async function POST(req: NextRequest) {
           studentId: appData.studentId,
           requestedPrincipal: principal,
           durationMonths: duration,
-          adminFee,
+          adminFee: totalInterest,
           totalRepayment,
           backendMode: result.mode,
         },

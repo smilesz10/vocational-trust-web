@@ -8,12 +8,12 @@ export default function FAQSection() {
 
   const faqs = [
     {
-      q: 'How fast will I receive my loan after submitting the form?',
-      a: 'Once your application form is submitted, our team verifies your institute enrollment and guarantor details. Approved funds are disbursed to your MTN Mobile Money or Airtel Money wallet within 24 hours (often in under 4 hours during institute hours).',
+      q: 'How does the loan approval and disbursement process work?',
+      a: 'After submitting your loan application online, our loan officer will contact you to schedule a brief meeting at your institute or designated location. Once you meet with the loan officer, verify your student ID, and sign the agreement, your loan is approved and disbursed immediately.',
     },
     {
-      q: 'How is the flat 5% administrative fee calculated?',
-      a: 'Vocational Trust charges a simple flat 5% fee on the principal loan amount. For example, if you borrow 200,000 UGX, the administrative fee is 10,000 UGX, bringing your total repayment to 210,000 UGX. There are no compounding interest rates or hidden charges.',
+      q: 'How is the 10% monthly interest rate calculated?',
+      a: 'Vocational Trust charges a simple 10% interest rate per month on the principal loan amount. For example, if you borrow 5,000 UGX for 1 month, the interest is 500 UGX (total repayment 5,500 UGX). If borrowed for 2 months, total interest is 1,000 UGX (total repayment 6,000 UGX).',
     },
     {
       q: 'How do I repay my micro-loan?',

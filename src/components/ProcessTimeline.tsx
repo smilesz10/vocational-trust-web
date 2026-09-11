@@ -1,28 +1,28 @@
 'use client';
 
-import { FileText, UserCheck, Smartphone, Check, ArrowRight } from 'lucide-react';
+import { FileText, Users, Handshake, Check, ArrowRight } from 'lucide-react';
 
 export default function ProcessTimeline() {
   const steps = [
     {
       number: '01',
       title: 'Apply Online',
-      description: 'Fill our 2-minute online application form with your student ID, course details, and registered guarantor.',
+      description: 'Fill out our quick 2-minute online application form with your student ID, course details, and requested loan amount.',
       icon: FileText,
       badge: 'Step 1',
     },
     {
       number: '02',
-      title: 'Fast Verification',
-      description: 'Our team verifies your institute enrollment status and confirms guarantor details automatically.',
-      icon: UserCheck,
+      title: 'Meet with the Loaner',
+      description: 'Our loan officer schedules a brief meeting with you at your institute or agreed meeting location to verify details.',
+      icon: Users,
       badge: 'Step 2',
     },
     {
       number: '03',
-      title: 'Mobile Cash Disbursement',
-      description: 'Once approved, cash is transferred directly to your MTN Mobile Money or Airtel Money account.',
-      icon: Smartphone,
+      title: 'Receive Your Loan',
+      description: 'Once you meet with the loan officer and sign the agreement, your loan is approved and disbursed on the spot.',
+      icon: Handshake,
       badge: 'Step 3',
     },
   ];
@@ -40,7 +40,7 @@ export default function ProcessTimeline() {
             How Vocational Trust Works
           </h2>
           <p className="mt-3 text-base text-charcoal-muted font-medium">
-            From online request to mobile wallet cash in hand — hassle-free and built around your study schedule.
+            Apply online from anywhere, meet with our loan officer, and get your loan issued directly.
           </p>
         </div>
 
@@ -77,18 +77,13 @@ export default function ProcessTimeline() {
                   </p>
                 </div>
 
-                {/* Mobile Money Supported Networks Badge (Step 3 specific) */}
+                {/* Status Badge (Step 3 specific) */}
                 {idx === 2 && (
                   <div className="mt-6 pt-4 border-t border-surface-border flex items-center justify-between">
-                    <span className="text-xs font-bold text-navy-950">Supported Providers:</span>
-                    <div className="flex items-center space-x-2">
-                      <span className="px-2 py-0.5 rounded bg-amber-500 text-white text-[10px] font-black tracking-wide">
-                        MTN MoMo
-                      </span>
-                      <span className="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-black tracking-wide">
-                        Airtel Money
-                      </span>
-                    </div>
+                    <span className="text-xs font-bold text-navy-950">Loan Release:</span>
+                    <span className="px-2.5 py-1 rounded bg-emerald-light text-emerald-brand text-xs font-bold tracking-wide">
+                      Given After Meeting
+                    </span>
                   </div>
                 )}
               </div>
@@ -104,8 +99,8 @@ export default function ProcessTimeline() {
               <Check className="w-5 h-5" />
             </div>
             <div>
-              <h4 className="text-sm font-bold text-navy-950">No Paperwork or Physical Bank Visits</h4>
-              <p className="text-xs text-charcoal-muted">100% digital submission via smartphone or computer.</p>
+              <h4 className="text-sm font-bold text-navy-950">Easy Online Application + In-Person Meeting</h4>
+              <p className="text-xs text-charcoal-muted">Start online on your phone or computer, then meet your assigned loan officer.</p>
             </div>
           </div>
 

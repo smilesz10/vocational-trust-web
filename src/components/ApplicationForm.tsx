@@ -19,9 +19,9 @@ export default function ApplicationForm({ selectedPrincipal, selectedDuration }:
     const form = e.currentTarget;
     const formData = new FormData(form);
 
-    // Dynamic fee calculation (5% fee)
-    const adminFee = selectedPrincipal * 0.05;
-    const totalPayable = selectedPrincipal + adminFee;
+    // Dynamic interest calculation (10% accumulated monthly)
+    const totalInterest = Math.round(selectedPrincipal * 0.10 * selectedDuration);
+    const totalPayable = selectedPrincipal + totalInterest;
 
     const payload = {
       fullName: formData.get('fullName'),
@@ -68,8 +68,8 @@ export default function ApplicationForm({ selectedPrincipal, selectedDuration }:
           </div>
           <h3 className="text-2xl font-bold text-emerald-900">Application Submitted!</h3>
           <p className="text-emerald-700 mt-2">
-            We have received your request for <strong>UGX {selectedPrincipal.toLocaleString()}</strong> over {selectedDuration} month(s).
-            Our team will review your submission and contact your phone number shortly.
+            We have received your application for <strong>UGX {selectedPrincipal.toLocaleString()}</strong> over {selectedDuration} month(s).
+            Our loan officer will contact your phone number shortly to schedule a brief meeting to verify your details and issue your loan.
           </p>
           <button
             onClick={() => setSubmitted(false)}
@@ -87,7 +87,7 @@ export default function ApplicationForm({ selectedPrincipal, selectedDuration }:
       <div className="bg-white p-6 md:p-8 rounded-2xl shadow-md border border-gray-100">
         <h2 className="text-2xl font-bold text-[#001B3D] mb-2">Complete Loan Application</h2>
         <p className="text-sm text-gray-600 mb-6">
-          Selected Loan: <span className="font-semibold text-emerald-600">UGX {selectedPrincipal.toLocaleString()}</span> for {selectedDuration} Month(s)
+          Selected Loan: <span className="font-semibold text-emerald-600">UGX {selectedPrincipal.toLocaleString()}</span> for {selectedDuration} Month(s) &bull; <span className="text-emerald-700 font-medium">Apply online to schedule your meeting with the loaner</span>
         </p>
 
         {errorMsg && (

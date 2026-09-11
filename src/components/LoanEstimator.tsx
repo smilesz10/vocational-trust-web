@@ -8,19 +8,19 @@ interface LoanEstimatorProps {
 }
 
 export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
-  // Default principal: 200,000 UGX
-  const [principal, setPrincipal] = useState<number>(200000);
+  // Default principal: 50,000 UGX
+  const [principal, setPrincipal] = useState<number>(50000);
   // Default duration: 2 Months
   const [durationMonths, setDurationMonths] = useState<number>(2);
 
-  const MIN_AMOUNT = 50000;
+  const MIN_AMOUNT = 5000;
   const MAX_AMOUNT = 1000000;
-  const STEP = 10000;
+  const STEP = 5000;
 
-  // Calculation Logic: Flat 5% fee
-  const ADMIN_FEE_RATE = 0.05;
-  const adminFee = Math.round(principal * ADMIN_FEE_RATE);
-  const totalRepayment = principal + adminFee;
+  // Calculation Logic: 10% interest accumulated monthly
+  const MONTHLY_INTEREST_RATE = 0.10;
+  const totalInterest = Math.round(principal * MONTHLY_INTEREST_RATE * durationMonths);
+  const totalRepayment = principal + totalInterest;
 
   // Repayment Breakdown
   const monthlyRepayment = Math.round(totalRepayment / durationMonths);
@@ -55,7 +55,7 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
             Transparent Micro-Loan Estimator
           </h2>
           <p className="mt-3 text-base text-charcoal-muted font-medium">
-            Calculate exact total repayment with zero surprise fees. Flat 5% administrative fee on all vocational student loans.
+            Calculate exact total repayment starting from 5,000 UGX with 10% monthly accumulated interest.
           </p>
         </div>
 
@@ -93,7 +93,7 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
                   
                   {/* Ticks & Range Labels */}
                   <div className="flex justify-between text-xs font-semibold text-charcoal-muted mt-2">
-                    <span>50,000 UGX</span>
+                    <span>5,000 UGX</span>
                     <span>500,000 UGX</span>
                     <span>1,000,000 UGX</span>
                   </div>
@@ -102,7 +102,7 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
                 {/* Preset Quick Select Buttons */}
                 <div className="flex flex-wrap gap-2 pt-1">
                   <span className="text-xs font-bold text-navy-950 self-center mr-1">Quick Select:</span>
-                  {[100000, 200000, 500000, 1000000].map((amt) => (
+                  {[5000, 50000, 200000, 500000, 1000000].map((amt) => (
                     <button
                       key={amt}
                       type="button"
@@ -145,11 +145,11 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
                 </div>
               </div>
 
-              {/* Note about 5% admin fee */}
+              {/* Note about 10% monthly interest */}
               <div className="flex items-start space-x-2 p-3 rounded-xl bg-white border border-surface-border text-xs text-charcoal-muted">
                 <Info className="w-4 h-4 text-emerald-brand shrink-0 mt-0.5" />
                 <p>
-                  No interest accumulation. Vocational Trust charges a simple <strong className="text-navy-950 font-semibold">5% flat administrative fee</strong> to cover processing and network transaction costs.
+                  Vocational Trust applies a transparent <strong className="text-navy-950 font-semibold">10% interest accumulated monthly</strong> on the principal loan amount.
                 </p>
               </div>
 
@@ -180,8 +180,8 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
                   </div>
 
                   <div className="flex justify-between items-center text-slate-200">
-                    <span>Flat Admin Fee (5%)</span>
-                    <span className="font-mono font-bold text-emerald-bright">+ {formatUGX(adminFee)}</span>
+                    <span>Monthly Interest (10%/mo × {durationMonths} mo)</span>
+                    <span className="font-mono font-bold text-emerald-bright">+ {formatUGX(totalInterest)}</span>
                   </div>
 
                   <div className="border-t border-white/10 my-2 pt-2" />
@@ -209,7 +209,7 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
 
                 <div className="flex items-center justify-center space-x-1.5 text-[11px] text-slate-300">
                   <CheckCircle className="w-3.5 h-3.5 text-emerald-bright" />
-                  <span>Auto-fills application form below</span>
+                  <span>Auto-fills online form to schedule your meeting</span>
                 </div>
 
               </div>

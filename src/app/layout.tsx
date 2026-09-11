@@ -9,9 +9,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: 'Vocational Trust | Micro-Loans for Vocational Students',
+  title: 'Osoumen Vocational Trust | Micro-Loans for Vocational Students',
   description:
-    'Empowering vocational institute students with fast, affordable micro-loans. Flexible repayment terms, 5% flat fee, and direct MTN/Airtel mobile cash disbursement in Uganda.',
+    'Empowering vocational institute students with fast, affordable micro-loans. Flexible repayment terms, 10% Interest per month, and direct cash disbursement at Kyema VI.',
   keywords: [
     'Vocational Trust',
     'Uganda Micro Loans',
