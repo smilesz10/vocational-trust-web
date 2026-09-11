@@ -12,11 +12,11 @@ export default function Footer() {
     <footer className="navy-gradient text-white border-t border-navy-800">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-12 gap-6 sm:gap-8 md:gap-10">
-          
+
           {/* Col 1: Brand & Mission */}
           <div className="sm:col-span-2 md:col-span-5 space-y-3 sm:space-y-4">
-            <div 
-              className="flex items-center space-x-3 cursor-pointer" 
+            <div
+              className="flex items-center space-x-3 cursor-pointer"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
               <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-emerald-brand flex items-center justify-center text-white shadow-md">
@@ -80,15 +80,15 @@ export default function Footer() {
             <div className="space-y-2 text-xs text-slate-300">
               <div className="flex items-center space-x-2.5">
                 <MapPin className="w-4 h-4 text-emerald-bright shrink-0" />
-                <span>Institute Services Wing, Kampala, Uganda</span>
+                <span>Uganda Technical College Kyema, Masindi, Uganda</span>
               </div>
               <div className="flex items-center space-x-2.5">
                 <Phone className="w-4 h-4 text-emerald-bright shrink-0" />
-                <span className="font-mono text-[11px] sm:text-xs">+256 (0) 770 000 000 / +256 (0) 700 000 000</span>
+                <span className="font-mono text-[11px] sm:text-xs">+256 (0) 760304879 / +256 (0) 786916848</span>
               </div>
               <div className="flex items-center space-x-2.5">
                 <Mail className="w-4 h-4 text-emerald-bright shrink-0" />
-                <span className="font-mono text-[11px] sm:text-xs">support@vocationaltrust.ug</span>
+                <span className="font-mono text-[11px] sm:text-xs">osoumenloan@gmail.com</span>
               </div>
             </div>
 

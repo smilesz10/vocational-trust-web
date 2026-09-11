@@ -13,7 +13,7 @@ export default function ProcessTimeline() {
     },
     {
       number: '02',
-      title: 'Meet with the Loaner',
+      title: 'Meet with the Loaner (0760304879 / 0786916848) ',
       description: 'Our loan officer schedules a brief meeting with you at your institute or agreed meeting location to verify details.',
       icon: Users,
       badge: 'Step 2',
@@ -30,7 +30,7 @@ export default function ProcessTimeline() {
   return (
     <section id="how-it-works" className="py-16 bg-surface-bg border-b border-surface-border">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
           <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-navy-950/5 border border-navy-950/10 text-navy-950 text-xs font-bold uppercase tracking-wider mb-3">
@@ -46,7 +46,7 @@ export default function ProcessTimeline() {
 
         {/* 3-Step Cards Layout */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-          
+
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (

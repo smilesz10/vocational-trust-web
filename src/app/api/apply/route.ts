@@ -45,12 +45,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    const duration = Number(durationMonths);
-    if (![1, 2, 3].includes(duration)) {
-      return NextResponse.json({ error: 'Duration must be 1, 2, or 3 months' }, { status: 400 });
+    const duration = Number(durationMonths || body.durationWeeks || body.duration);
+    if (isNaN(duration) || duration < 1 || duration > 52) {
+      return NextResponse.json({ error: 'Duration must be between 1 and 52 weeks' }, { status: 400 });
     }
 
-    // 2. Calculations: 10% interest accumulated monthly
+    // 2. Calculations: 10% interest accumulated weekly
     const totalInterest = Math.round(principal * 0.10 * duration);
     const totalRepayment = principal + totalInterest;
 

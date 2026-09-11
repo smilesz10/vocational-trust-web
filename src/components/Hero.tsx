@@ -21,10 +21,10 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          
+
           {/* Left Column: Headline, Value Prop, Eligibility Checklist */}
           <div className="lg:col-span-7 space-y-6">
-            
+
             {/* Top Pill Badge */}
             <div className="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-navy-950/5 border border-navy-950/10 text-navy-950 text-xs font-bold tracking-wide">
               <span className="flex h-2 w-2 relative">
@@ -36,7 +36,7 @@ export default function Hero() {
 
             {/* Main Catchy Headline */}
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-navy-950 tracking-tight leading-[1.1]">
-              Fuel Your <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-brand to-emerald-mint">Future</span> with Micro-Loans Built for Vocational Skills
+              Ease Your Life at School <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-brand to-emerald-mint">With Sente Loans</span>
             </h1>
 
             {/* Concise Value Proposition */}
@@ -106,14 +106,14 @@ export default function Hero() {
           {/* Right Column: Visual Hero Banner / Interactive Showcase Card */}
           <div className="lg:col-span-5">
             <div className="relative mx-auto max-w-md lg:max-w-none">
-              
+
               {/* Outer Card with Navy Gradient Header */}
               <div className="bg-white rounded-3xl border border-surface-border shadow-card-hover overflow-hidden transition-all">
-                
+
                 {/* Header Banner */}
                 <div className="navy-gradient p-6 text-white relative overflow-hidden">
                   <div className="absolute -right-6 -bottom-6 w-32 h-32 bg-emerald-brand/20 rounded-full blur-xl pointer-events-none" />
-                  
+
                   <div className="flex items-center justify-between mb-4">
                     <span className="px-3 py-1 bg-emerald-brand text-white text-xs font-bold rounded-full uppercase tracking-wider flex items-center space-x-1">
                       <Sparkles className="w-3.5 h-3.5" />
@@ -132,7 +132,7 @@ export default function Hero() {
 
                 {/* Body Content & Features */}
                 <div className="p-6 space-y-4 bg-white">
-                  
+
                   {/* Category Feature Cards */}
                   <div className="grid grid-cols-3 gap-3">
                     <div className="p-3 rounded-xl bg-surface-bg border border-surface-border text-center hover:border-emerald-brand transition-colors">
@@ -168,7 +168,7 @@ export default function Hero() {
                     </div>
                     <div className="flex items-center justify-between text-xs font-bold text-navy-950">
                       <span>Interest Rate</span>
-                      <span className="text-emerald-brand font-bold">10% Monthly Interest</span>
+                      <span className="text-emerald-brand font-bold">10% Weekly Interest</span>
                     </div>
                     <div className="flex items-center justify-between text-xs font-bold text-navy-950">
                       <span>Loan Disbursement</span>

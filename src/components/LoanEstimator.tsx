@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { Calculator, ArrowRight, Info, CheckCircle, RefreshCw } from 'lucide-react';
+import { Calculator, ArrowRight, Info, CheckCircle } from 'lucide-react';
 
 interface LoanEstimatorProps {
   onSelectLoan?: (amount: number, duration: number) => void;
@@ -10,22 +10,20 @@ interface LoanEstimatorProps {
 export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
   // Default principal: 50,000 UGX
   const [principal, setPrincipal] = useState<number>(50000);
-  // Default duration: 2 Months
-  const [durationMonths, setDurationMonths] = useState<number>(2);
+  // Default duration: 2 Weeks
+  const [durationWeeks, setDurationWeeks] = useState<number>(2);
 
   const MIN_AMOUNT = 5000;
   const MAX_AMOUNT = 1000000;
   const STEP = 5000;
 
-  // Calculation Logic: 10% interest accumulated monthly
-  const MONTHLY_INTEREST_RATE = 0.10;
-  const totalInterest = Math.round(principal * MONTHLY_INTEREST_RATE * durationMonths);
+  // Calculation Logic: 10% interest accumulated weekly
+  const WEEKLY_INTEREST_RATE = 0.10;
+  const totalInterest = Math.round(principal * WEEKLY_INTEREST_RATE * durationWeeks);
   const totalRepayment = principal + totalInterest;
 
   // Repayment Breakdown
-  const monthlyRepayment = Math.round(totalRepayment / durationMonths);
-  const totalWeeks = durationMonths * 4; // Approx 4 weeks per month
-  const weeklyRepayment = Math.round(totalRepayment / totalWeeks);
+  const weeklyRepayment = Math.round(totalRepayment / durationWeeks);
 
   const formatUGX = (val: number) => {
     return val.toLocaleString('en-UG') + ' UGX';
@@ -33,7 +31,7 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
 
   const handleApplyClick = () => {
     if (onSelectLoan) {
-      onSelectLoan(principal, durationMonths);
+      onSelectLoan(principal, durationWeeks);
     }
     const formElement = document.getElementById('application-form');
     if (formElement) {
@@ -55,7 +53,7 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
             Transparent Micro-Loan Estimator
           </h2>
           <p className="mt-3 text-base text-charcoal-muted font-medium">
-            Calculate exact total repayment starting from 5,000 UGX with 10% monthly accumulated interest.
+            Calculate exact total repayment starting from 5,000 UGX with 10% weekly accumulated interest.
           </p>
         </div>
 
@@ -122,34 +120,31 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
               {/* 2. Duration Selector */}
               <div className="space-y-3">
                 <label className="block text-sm font-bold text-navy-950">
-                  Repayment Duration
+                  Repayment Duration (Weeks)
                 </label>
-                <div className="grid grid-cols-3 gap-3">
-                  {[1, 2, 3].map((m) => (
+                <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+                  {[1, 2, 3, 4, 6, 8].map((w) => (
                     <button
-                      key={m}
+                      key={w}
                       type="button"
-                      onClick={() => setDurationMonths(m)}
-                      className={`py-3 px-4 rounded-xl font-bold text-sm border flex flex-col items-center justify-center transition-all cursor-pointer ${
-                        durationMonths === m
+                      onClick={() => setDurationWeeks(w)}
+                      className={`py-3 px-2 rounded-xl font-bold text-sm border flex flex-col items-center justify-center transition-all cursor-pointer ${
+                        durationWeeks === w
                           ? 'bg-navy-950 text-white border-navy-950 shadow-navy ring-2 ring-emerald-brand'
                           : 'bg-white text-navy-950 border-surface-border hover:border-emerald-brand hover:bg-emerald-light/20'
                       }`}
                     >
-                      <span className="text-base">{m} {m === 1 ? 'Month' : 'Months'}</span>
-                      <span className={`text-[11px] mt-0.5 ${durationMonths === m ? 'text-emerald-bright' : 'text-charcoal-muted'}`}>
-                        {m * 4} Weeks
-                      </span>
+                      <span className="text-sm">{w} {w === 1 ? 'Wk' : 'Wks'}</span>
                     </button>
                   ))}
                 </div>
               </div>
 
-              {/* Note about 10% monthly interest */}
+              {/* Note about 10% weekly interest */}
               <div className="flex items-start space-x-2 p-3 rounded-xl bg-white border border-surface-border text-xs text-charcoal-muted">
                 <Info className="w-4 h-4 text-emerald-brand shrink-0 mt-0.5" />
                 <p>
-                  Vocational Trust applies a transparent <strong className="text-navy-950 font-semibold">10% interest accumulated monthly</strong> on the principal loan amount.
+                  Vocational Trust applies a transparent <strong className="text-navy-950 font-semibold">10% interest accumulated weekly</strong> on the principal loan amount.
                 </p>
               </div>
 
@@ -168,7 +163,7 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
                     {formatUGX(totalRepayment)}
                   </div>
                   <p className="text-xs text-slate-300 mt-1">
-                    Total amount due after {durationMonths} month({durationMonths * 4} weeks)
+                    Total amount due after {durationWeeks} week{durationWeeks === 1 ? '' : 's'}
                   </p>
                 </div>
 
@@ -180,16 +175,11 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
                   </div>
 
                   <div className="flex justify-between items-center text-slate-200">
-                    <span>Monthly Interest (10%/mo × {durationMonths} mo)</span>
+                    <span>Weekly Interest (10%/wk × {durationWeeks} wk)</span>
                     <span className="font-mono font-bold text-emerald-bright">+ {formatUGX(totalInterest)}</span>
                   </div>
 
                   <div className="border-t border-white/10 my-2 pt-2" />
-
-                  <div className="flex justify-between items-center text-slate-200">
-                    <span>Monthly Repayment</span>
-                    <span className="font-mono font-bold text-white">{formatUGX(monthlyRepayment)} / mo</span>
-                  </div>
 
                   <div className="flex justify-between items-center text-slate-200">
                     <span>Weekly Installment</span>
@@ -222,3 +212,4 @@ export default function LoanEstimator({ onSelectLoan }: LoanEstimatorProps) {
     </section>
   );
 }
+

@@ -12,8 +12,8 @@ export default function FAQSection() {
       a: 'After submitting your loan application online, our loan officer will contact you to schedule a brief meeting at your institute or designated location. Once you meet with the loan officer, verify your student ID, and sign the agreement, your loan is approved and disbursed immediately.',
     },
     {
-      q: 'How is the 10% monthly interest rate calculated?',
-      a: 'Vocational Trust charges a simple 10% interest rate per month on the principal loan amount. For example, if you borrow 5,000 UGX for 1 month, the interest is 500 UGX (total repayment 5,500 UGX). If borrowed for 2 months, total interest is 1,000 UGX (total repayment 6,000 UGX).',
+      q: 'How is the 10% weekly interest rate calculated?',
+      a: 'Vocational Trust charges a simple 10% interest rate per week on the principal loan amount. For example, if you borrow 5,000 UGX for 1 week, the interest is 500 UGX (total repayment 5,500 UGX). If borrowed for 2 weeks, total interest is 1,000 UGX (total repayment 6,000 UGX).',
     },
     {
       q: 'How do I repay my micro-loan?',

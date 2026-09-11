@@ -28,7 +28,7 @@ export default function Header() {
           <div>
             <div className="flex items-center space-x-1.5">
               <span className="font-extrabold text-xl tracking-tight text-navy-950">OSUOMEN </span>
-              <span className="font-extrabold text-xl tracking-tight text-emerald-brand">SENTE LOAN</span>
+              <span className="font-extrabold text-xl tracking-tight text-emerald-brand">SENTE LOAN - KYEMA</span>
             </div>
             <p className="text-[11px] font-semibold text-charcoal-muted uppercase tracking-wider -mt-1">
               Micro-Loans for Vocational Students
@@ -68,7 +68,7 @@ export default function Header() {
         <div className="hidden md:flex items-center space-x-4">
           <div className="flex items-center space-x-1.5 text-xs font-semibold px-3 py-1.5 bg-emerald-light text-emerald-brand rounded-full border border-emerald-border">
             <ShieldCheck className="w-4 h-4 text-emerald-brand" />
-            <span>10% Monthly Interest</span>
+            <span>10% Weekly Interest</span>
           </div>
           <button
             onClick={() => scrollToSection('application-form')}
